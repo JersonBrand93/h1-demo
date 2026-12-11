@@ -1,0 +1,293 @@
+<title>H1 Gourmet</title>
+<meta name="claude:search" content="Propuesta de menú digital para H1 Gourmet, un negocio de comidas rápidas y asados, pensada para abrirse al tocar una placa NFC. Muestra el catálogo con fotos y precios, permite armar el pedido, enviarlo por WhatsApp, pagar con Nequi y dejar propina.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: portada oscura con marca H1 dorada, pasos, buscador y categorías pegajosas, filas de producto con foto, panel de pedido, tarjeta Nequi y barra flotante. Un solo look oscuro, a propósito, para que las fotos de comida resalten. */
+:root {
+  --bg: #0d0f0e;
+  --surface: #171a18;
+  --surface-2: #1f2321;
+  --ink: #f3efe6;
+  --muted: #a1a79f;
+  --line: #2a2f2c;
+  --gold: #f2c617;
+  --gold-ink: #241a00;
+  --ember: #e8532b;
+  --wa: #25b765;
+  --nequi-a: #4d0f63;
+  --nequi-b: #9a2bbd;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.4; padding-bottom: 6rem; }
+.wrap { max-width: 640px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+
+header { position: relative; overflow: hidden; background: radial-gradient(120% 140% at 85% -10%, #3a2a0a 0%, #141311 55%, var(--bg) 100%); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.4rem); padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+header::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27260%27 height=%27260%27 viewBox=%270 0 260 260%27%3E%3Cg stroke=%27%23f2c617%27 stroke-width=%272.4%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cg transform=%27translate(18,22)%27%3E%3Cpath d=%27M8 28 Q8 6 34 6 Q60 6 60 28Z%27/%3E%3Cpath d=%27M6 34 q7 6 14 0 q7 6 14 0 q7 6 14 0 q7 6 14 0%27/%3E%3Crect x=%276%27 y=%2742%27 width=%2756%27 height=%279%27 rx=%274.5%27/%3E%3Cpath d=%27M8 56 H60 Q60 66 50 66 H18 Q8 66 8 56Z%27/%3E%3C/g%3E%3Cg transform=%27translate(160,16) rotate(8)%27%3E%3Cpath d=%27M12 28 L18 66 H44 L50 28Z%27/%3E%3Cpath d=%27M19 28 L16 6 M28 28 L28 2 M37 28 L40 6 M45 28 L50 10%27/%3E%3C/g%3E%3Cg transform=%27translate(28,140) rotate(-8)%27%3E%3Cpath d=%27M12 18 H50 L45 66 H17Z%27/%3E%3Cpath d=%27M7 18 H55%27/%3E%3Cpath d=%27M32 18 L38 0 H50%27/%3E%3C/g%3E%3Cg transform=%27translate(120,128) rotate(-14)%27%3E%3Cpath d=%27M6 26 Q6 12 20 12 H66 Q80 12 80 26 Q80 40 66 40 H20 Q6 40 6 26Z%27/%3E%3Cpath d=%27M16 26 q6 -9 12 0 t12 0 t12 0 t12 0%27/%3E%3C/g%3E%3Cg transform=%27translate(186,170) rotate(20)%27%3E%3Cpath d=%27M8 38 C8 18 28 8 40 16 C52 24 46 44 26 48 C18 50 8 46 8 38Z%27/%3E%3Cpath d=%27M40 16 L56 2%27/%3E%3Ccircle cx=%2756%27 cy=%271%27 r=%274%27/%3E%3Ccircle cx=%2761%27 cy=%277%27 r=%274%27/%3E%3C/g%3E%3Cg transform=%27translate(112,212)%27%3E%3Cpath d=%27M6 16 L24 4 L42 16 L24 28Z%27/%3E%3Ccircle cx=%2724%27 cy=%2716%27 r=%274%27/%3E%3C/g%3E%3C/g%3E%3Cg fill=%27%23f2c617%27%3E%3Ccircle cx=%27110%27 cy=%2740%27 r=%272.5%27/%3E%3Ccircle cx=%27236%27 cy=%27118%27 r=%272.5%27/%3E%3Ccircle cx=%2784%27 cy=%27112%27 r=%272.5%27/%3E%3Ccircle cx=%2720%27 cy=%27238%27 r=%272.5%27/%3E%3Ccircle cx=%27232%27 cy=%27246%27 r=%272.5%27/%3E%3C/g%3E%3C/svg%3E"); background-size: 260px 260px; opacity: .13; -webkit-mask-image: linear-gradient(#000 35%, transparent 95%); mask-image: linear-gradient(#000 35%, transparent 95%); pointer-events: none; }
+header .wrap { position: relative; display: flex; flex-direction: column; gap: .5rem; }
+.chips { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.demo-flag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: var(--gold); color: var(--gold-ink); padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+.tap { display: inline-flex; align-items: center; gap: .45rem; font-size: 12.5px; background: rgba(255,255,255,.08); padding: 3px 10px 3px 6px; border-radius: 999px; }
+.tap i { position: relative; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); }
+.tap i::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--gold); opacity: 0; animation: ping 2.2s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+.brand { display: flex; align-items: center; gap: 1rem; margin-top: .5rem; }
+.brand img { width: clamp(96px, 28vw, 128px); height: auto; flex: none; filter: drop-shadow(0 10px 18px rgba(0,0,0,.55)); }
+.brand .name { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.brand small { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.brand h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.1rem, 10vw, 3rem); line-height: .95; letter-spacing: -.01em; }
+.brand h1 em { font-style: normal; color: var(--gold); }
+header p.sub { margin: 0; color: var(--muted); max-width: 34ch; }
+.where { display: inline-flex; align-self: flex-start; align-items: center; gap: .5rem; margin-top: .6rem; font-size: 14px; background: var(--surface); padding: .3rem .4rem .3rem .9rem; border-radius: 999px; border: 1px solid var(--line); }
+.where select { font: inherit; font-weight: 700; padding: .3rem .7rem; border-radius: 999px; border: 0; background: var(--gold); color: var(--gold-ink); }
+
+.steps ol { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.steps li { display: flex; flex-direction: column; align-items: center; gap: .15rem; text-align: center; font-size: 12.5px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .4rem; }
+.steps li b { font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
+.steps li span.n { width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); font-weight: 800; display: grid; place-items: center; font-size: 13px; }
+
+.sticky { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); margin-top: .8rem; border-bottom: 1px solid var(--line); }
+.search { padding-top: .6rem; }
+.search input { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .65rem .9rem; }
+.search input::placeholder { color: var(--muted); }
+.tabs { display: flex; gap: .45rem; overflow-x: auto; padding-block: .6rem; scrollbar-width: none; }
+.tabs button { flex: none; font: inherit; font-weight: 600; padding: .45rem .95rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+main { padding-block: 1rem 2rem; display: flex; flex-direction: column; gap: 1.8rem; }
+section.cat { scroll-margin-top: 8.4rem; }
+section.cat h2 { font-family: var(--font-display); font-size: 1.6rem; margin: 0 0 .15rem; }
+section.cat .note { color: var(--muted); font-size: 13px; margin: 0 0 .8rem; }
+.list { display: flex; flex-direction: column; gap: .6rem; }
+.item { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: .8rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: .5rem .7rem .5rem .5rem; }
+.item img { width: 92px; height: 92px; object-fit: cover; border-radius: 12px; display: block; background: var(--surface-2); }
+.item h3 { margin: 0; font-family: var(--font-display); font-size: 1.02rem; line-height: 1.15; text-wrap: balance; }
+.item p { margin: .15rem 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.3; }
+.price { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--gold); display: block; margin-top: .3rem; }
+.qty { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.qty button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.qty button.add { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); font-weight: 800; }
+.qty span { font-variant-numeric: tabular-nums; font-weight: 700; }
+.qty.on { flex-direction: column-reverse; }
+.empty-search { color: var(--muted); text-align: center; padding: 2rem 0; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.1rem; display: flex; flex-direction: column; gap: .9rem; scroll-margin-top: 8.4rem; }
+.panel h2 { margin: 0; font-family: var(--font-display); font-size: 1.4rem; }
+.lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .45rem; }
+.lines li { display: flex; justify-content: space-between; gap: 1rem; }
+.lines .empty { color: var(--muted); }
+.total { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; border-top: 2px dashed var(--line); padding-top: .7rem; font-variant-numeric: tabular-nums; }
+.tips { display: flex; gap: .45rem; flex-wrap: wrap; }
+.tips button { font: inherit; font-weight: 600; padding: .5rem .9rem; border-radius: 999px; border: 2px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.tips button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+.small { font-size: 13px; color: var(--muted); margin: 0; }
+.btn { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; font: inherit; font-weight: 700; font-size: 1.02rem; padding: 1rem; border-radius: 14px; border: 0; cursor: pointer; color: #04170c; background: var(--wa); }
+.btn[aria-disabled="true"] { opacity: .35; pointer-events: none; }
+
+.pay { position: relative; overflow: hidden; border-radius: 18px; padding: 1.1rem; color: #fff; background: linear-gradient(135deg, var(--nequi-a), var(--nequi-b)); display: flex; flex-direction: column; gap: .8rem; }
+.pay::before, .pay::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.09); }
+.pay::before { width: 190px; height: 190px; right: -60px; top: -80px; }
+.pay::after { width: 130px; height: 130px; right: 30px; bottom: -70px; }
+.pay > * { position: relative; }
+.pay .lbl { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; opacity: .9; }
+.pay .num { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.pay .foot { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.pay .foot span { font-size: 13px; opacity: .9; }
+.pay button { font: inherit; font-weight: 700; padding: .55rem 1rem; border-radius: 999px; border: 0; background: #fff; color: var(--nequi-a); cursor: pointer; }
+footer { padding-block: .5rem 1.5rem; text-align: center; color: var(--muted); font-size: 12.5px; }
+
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 0 max(12px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 12px) max(12px, env(safe-area-inset-left, 0px)); pointer-events: none; transform: translateY(140%); transition: transform .3s ease; }
+.bar.on { transform: none; }
+.bar a { pointer-events: auto; max-width: 616px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; text-decoration: none; background: var(--gold); color: var(--gold-ink); padding: .85rem 1.1rem; border-radius: 16px; box-shadow: 0 14px 30px -10px rgba(0,0,0,.8); font-weight: 700; }
+.bar .cnt { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 13px; background: var(--gold-ink); color: var(--gold); font-weight: 800; font-size: 13px; margin-right: .6rem; padding: 0 6px; }
+.bar .tot { font-variant-numeric: tabular-nums; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .tap i::after { animation: none; } .bar { transition: none; } }
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="chips">
+      <span class="demo-flag">Propuesta de demostración</span>
+      <span class="tap"><i></i>Abierta con NFC</span>
+    </div>
+    <div class="brand"><img src="logo.png" alt="Logo de H1 Gourmet, tienda de comidas" width="300" height="328"><div class="name"><small>Tienda de comidas</small><h1><em>H1</em> Gourmet</h1></div></div>
+    <p class="sub">Comidas rápidas y asados. Elige, pide por WhatsApp y paga fácil.</p>
+    <label class="where">Tu pedido es
+      <select id="where" aria-label="Tipo de pedido"></select>
+    </label>
+    <div class="steps">
+      <ol>
+        <li><span class="n">1</span><b>Elige</b>tus platos</li>
+        <li><span class="n">2</span><b>Pide</b>por WhatsApp</li>
+        <li><span class="n">3</span><b>Paga</b>con Nequi</li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<div class="sticky">
+  <div class="wrap">
+    <div class="search"><input id="q" type="search" placeholder="Buscar en el menú (ej. alas, arepa, jugo)" aria-label="Buscar en el menú" autocomplete="off"></div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="menu" style="display:flex;flex-direction:column;gap:1.8rem"></div>
+  <p class="empty-search" id="none" hidden>No encontramos ese plato. Prueba con otra palabra.</p>
+
+  <section class="panel" id="pedido" aria-labelledby="t-pedido">
+    <h2 id="t-pedido">Tu pedido</h2>
+    <ul class="lines" id="lines"></ul>
+    <div>
+      <p class="small" style="margin-bottom:.5rem">¿Quieres dejar propina?</p>
+      <div class="tips" id="tips"></div>
+    </div>
+    <div class="total"><span>Total</span><span id="total">$0</span></div>
+    <a class="btn" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Pedir por WhatsApp</a>
+    <p class="small">Se abre WhatsApp con tu pedido ya escrito. Solo toca enviar.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="t-pago">
+    <h2 id="t-pago">Paga con Nequi</h2>
+    <div class="pay">
+      <span class="lbl">Nequi · Envía a</span>
+      <span class="num" id="nequi">300 000 0000</span>
+      <div class="foot">
+        <span>Muestra el comprobante al recibir</span>
+        <button type="button" id="copy">Copiar número</button>
+      </div>
+    </div>
+    <p class="small">Número de ejemplo. Aquí va el Nequi del negocio.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">Propuesta de menú digital con NFC para H1 Gourmet · Precios tomados del catálogo de WhatsApp</div></footer>
+
+<div class="bar" id="bar"><a href="#pedido" id="barlink"><span><span class="cnt" id="cnt">0</span>Ver mi pedido</span><span class="tot" id="bartot">$0</span></a></div>
+
+<script>
+var WA_NUMBER = "573044661805"; // WhatsApp de H1 Gourmet
+var MENU = [{"cat":"Entradas","note":"Para picar","items":[{"id":"p001","n":"Porción de yucas","p":10000,"img":"img/p001.jpg","d":"7 unidades de yuca"},{"id":"p002","n":"Porción de papas a la francesa","p":10000,"img":"img/p002.jpg","d":"180 gramos de papas"},{"id":"p003","n":"Aros de cebolla apanada","p":10000,"img":"img/p003.jpg","d":"8 aros de cebolla apanados"},{"id":"p004","n":"Papas gratinadas personal","p":12000,"img":"img/p004.jpg","d":"220 gramos de papas a la francesa"},{"id":"p005","n":"Papas gratinadas para 2 personas","p":20000,"img":"img/p005.jpg","d":"400 gramos de papas a la francesa"},{"id":"p006","n":"Moneditas de plátano y chicharrón","p":22000,"img":"img/p006.jpg","d":"300 gramos de plátano verde"}]},{"cat":"Hamburguesas","note":"Pan artesanal","items":[{"id":"p007","n":"Hamburguesa sencilla","p":18000,"img":"img/p007.jpg","d":"Pan brioche, carne casera"},{"id":"p008","n":"Hamburguesa de filete","p":18000,"img":"img/p008.jpg","d":""},{"id":"p009","n":"Hamburguesa con tocineta","p":22000,"img":"img/p009.jpg","d":""},{"id":"p010","n":"Hamburguesa 200 gramos","p":25000,"img":"img/p010.jpg","d":""},{"id":"p011","n":"Hambur patacón","p":25000,"img":"img/p011.jpg","d":"Patacón aplastado, carne de res"},{"id":"p012","n":"Hamburguesa con queso fundido","p":27000,"img":"img/p012.jpg","d":""},{"id":"p013","n":"Hamburguesa doble carne","p":27000,"img":"img/p013.jpg","d":""},{"id":"p014","n":"Hamburguesa mixta","p":27000,"img":"img/p014.jpg","d":""},{"id":"p015","n":"Frisby más papa","p":28000,"img":"img/p015.jpg","d":""},{"id":"p016","n":"Crispy mixta","p":30000,"img":"img/p016.jpg","d":""}]},{"cat":"Perros","note":"Pan brioche","items":[{"id":"p017","n":"Perro sencillo","p":14000,"img":"img/p017.jpg","d":"Pan brioche, salchicha rica"},{"id":"p018","n":"Perro ranchero","p":22000,"img":"img/p018.jpg","d":"Pan brioche, ranchera, tocineta"},{"id":"p019","n":"Perro pollo","p":25000,"img":"img/p019.jpg","d":"Pan brioche, salchicha rica, pollo"},{"id":"p020","n":"Choriperro","p":25000,"img":"img/p020.jpg","d":"Pan brioche, chorizo de cerdo"},{"id":"p021","n":"Perro mega queso","p":25000,"img":"img/p021.jpg","d":"Pan brioche, ranchera, tocineta"},{"id":"p022","n":"Perro crospy","p":25000,"img":"img/p022.jpg","d":"Pan brioche, salchicha americana"}]},{"cat":"Sándwiches","note":"Pan artesanal de orégano","items":[{"id":"p023","n":"Sándwich ropa vieja","p":25000,"img":"img/p023.jpg","d":""},{"id":"p024","n":"Sándwich de pollo","p":25000,"img":"img/p024.jpg","d":""},{"id":"p025","n":"Sándwich de filete de cerdo","p":25000,"img":"img/p025.jpg","d":""},{"id":"p026","n":"Sándwich de costilla BBQ","p":25000,"img":"img/p026.jpg","d":"Pan de orégano, carne ahumada"},{"id":"p027","n":"Sándwich de filete de pollo","p":25000,"img":"img/p027.jpg","d":""},{"id":"p028","n":"Sándwich de chuleta de lomo de cerdo","p":25000,"img":"img/p028.jpg","d":"Más papa a la francesa"},{"id":"p029","n":"Sándwich mixto","p":25000,"img":"img/p029.jpg","d":""}]},{"cat":"Colitas","note":"Pan artesanal de orégano","items":[{"id":"p030","n":"Colita hawaiana","p":18000,"img":"img/p030.jpg","d":""},{"id":"p031","n":"Colita de carne","p":18000,"img":"img/p031.jpg","d":""},{"id":"p032","n":"Colita de pollo","p":18000,"img":"img/p032.jpg","d":""},{"id":"p033","n":"Colita mixta","p":20000,"img":"img/p033.jpg","d":""}]},{"cat":"Aplastados","note":"Pan artesanal de orégano","items":[{"id":"p034","n":"Aplastado de carne","p":14000,"img":"img/p034.jpg","d":""},{"id":"p035","n":"Aplastado de pollo","p":14000,"img":"img/p035.jpg","d":""},{"id":"p036","n":"Aplastado mixto","p":14000,"img":"img/p036.jpg","d":""}]},{"cat":"Arepas","note":"De maíz","items":[{"id":"p037","n":"Arepa ranchera","p":20000,"img":"img/p037.jpg","d":"Arepa de maíz, salchicha ranchera"},{"id":"p038","n":"Arepa especial","p":20000,"img":"img/p038.jpg","d":"Arepa de maíz, tocineta ahumada"},{"id":"p039","n":"Arepa hawaiana","p":20000,"img":"img/p039.jpg","d":"Arepa de maíz, queso mozzarella"},{"id":"p040","n":"Arepa con todo","p":20000,"img":"img/p040.jpg","d":"Arepa de maíz, carne y pollo"}]},{"cat":"Alas","note":"Con papa a la francesa","items":[{"id":"p041","n":"Alas x 6 BBQ","p":26000,"img":"img/p041.jpg","d":"Alas por 6 piezas"},{"id":"p042","n":"Alas x 6 BBQ picantes","p":26000,"img":"img/p042.jpg","d":"Alas por 6 piezas"},{"id":"p043","n":"Alas x 6 miel mostaza","p":26000,"img":"img/p043.jpg","d":"Alas por 6 piezas"},{"id":"p044","n":"Alas x 6 en salsa agridulce","p":26000,"img":"img/p044.jpg","d":"Alas por 6 piezas"},{"id":"p045","n":"Bombones de pollo","p":30000,"img":"img/p045.jpg","d":"7 piezas de bombones de pollo"},{"id":"p046","n":"Alas x 9 piezas BBQ","p":36000,"img":"img/p046.jpg","d":"Alas por 9 piezas"},{"id":"p047","n":"Alas x 9 piezas BBQ picantes","p":36000,"img":"img/p047.jpg","d":"Alas por 9 piezas"},{"id":"p048","n":"Alas x 9 piezas miel mostaza","p":36000,"img":"img/p048.jpg","d":"Alas por 9 piezas"}]},{"cat":"Salchipapas","note":"Rancheras y tradicionales","items":[{"id":"p049","n":"Salchipapa tradicional sencilla","p":12000,"img":"img/p049.jpg","d":""},{"id":"p050","n":"Ranchera gratinada personal","p":18000,"img":"img/p050.jpg","d":""},{"id":"p051","n":"Salchipapa ranchera especial","p":27000,"img":"img/p051.jpg","d":""},{"id":"p052","n":"Salchipapa tradicional especial","p":32000,"img":"img/p052.jpg","d":""},{"id":"p053","n":"Ranchera para dos personas","p":42000,"img":"img/p053.jpg","d":""},{"id":"p054","n":"Ranchera con chicharrón","p":52000,"img":"img/p054.jpg","d":""},{"id":"p055","n":"Ranchera para tres personas","p":65000,"img":"img/p055.jpg","d":""},{"id":"p056","n":"Ranchera para cinco personas","p":100000,"img":"img/p056.jpg","d":""}]},{"cat":"Con maicitos","note":"Gratinados","items":[{"id":"p057","n":"Mazorca americana","p":25000,"img":"img/p057.jpg","d":""},{"id":"p058","n":"Maicitos rancheros","p":25000,"img":"img/p058.jpg","d":""}]},{"cat":"Plátano","note":"Delicias con plátano","items":[{"id":"p059","n":"Canastas de plátano agridulces","p":25000,"img":"img/p059.jpg","d":"Tres unidades"},{"id":"p060","n":"Maduro gratinado","p":25000,"img":"img/p060.jpg","d":"Plátano maduro, tocineta, maicitos"},{"id":"p061","n":"Maduro ranchero personal","p":25000,"img":"img/p061.jpg","d":"Plátano maduro, ranchera, maicitos"},{"id":"p062","n":"Maduro especial con carne","p":25000,"img":"img/p062.jpg","d":"Plátano maduro, carne desmechada"},{"id":"p063","n":"Patacón especial","p":26000,"img":"img/p063.jpg","d":"Dos tapas de patacón, tocineta"}]},{"cat":"Asados","note":"Con papa y acompañamientos","items":[{"id":"p064","n":"Dúo de chorizos","p":25000,"img":"img/p064.jpg","d":"Dos chorizos de cerdo"},{"id":"p065","n":"Chicharrón especial","p":28000,"img":"img/p065.jpg","d":""},{"id":"p066","n":"Especial 3 carnes","p":35000,"img":"img/p066.jpg","d":"Carne de res, pollo y chorizo"},{"id":"p067","n":"Costillas a la BBQ","p":35000,"img":"img/p067.jpg","d":"Carne ahumada, papa a la francesa"},{"id":"p068","n":"Pierna de cerdo","p":35000,"img":"img/p068.jpg","d":""},{"id":"p069","n":"Cadera especial","p":35000,"img":"img/p069.jpg","d":"Carne de res, papas a la francesa"},{"id":"p070","n":"Filete de pollo","p":35000,"img":"img/p070.jpg","d":""},{"id":"p071","n":"Filete de pollo gratinado","p":38000,"img":"img/p071.jpg","d":"Filete de pollo, queso mozzarella"},{"id":"p072","n":"Churrasco de res","p":45000,"img":"img/p072.jpg","d":"Carne de res"},{"id":"p073","n":"Punta de anca","p":48000,"img":"img/p073.jpg","d":"Carne de res, yucas"}]},{"cat":"Picadas","note":"Para compartir","items":[{"id":"p074","n":"Picada para 3 personas","p":60000,"img":"img/p074.jpg","d":"Carne de res, pollo, cerdo"},{"id":"p075","n":"Picada para 6 personas","p":90000,"img":"img/p075.jpg","d":"Carne de res, pollo, cerdo, chicharrón"}]},{"cat":"Bebidas","note":"Bien frías","items":[{"id":"p076","n":"Agua brisa 600 ml","p":3000,"img":"img/p076.jpg","d":""},{"id":"p077","n":"Agua con gas 600 ml","p":4000,"img":"img/p077.jpg","d":"Natural, limón"},{"id":"p078","n":"Agua brisa 1 litro","p":4000,"img":"img/p078.jpg","d":""},{"id":"p079","n":"Jugos del Valle personales","p":4000,"img":"img/p079.jpg","d":""},{"id":"p080","n":"Jugos del Valle litro","p":7000,"img":"img/p080.jpg","d":""},{"id":"p081","n":"Bebidas personales","p":4000,"img":"img/p081.jpg","d":""},{"id":"p082","n":"Coca-Cola litro","p":6000,"img":"img/p082.jpg","d":""},{"id":"p083","n":"Bebidas 1.5","p":9000,"img":"img/p083.jpg","d":""},{"id":"p084","n":"Bebida 2.5","p":12000,"img":"img/p084.jpg","d":""},{"id":"p085","n":"Jugos en agua","p":10000,"img":"img/p085.jpg","d":"Mora, mango, maracuyá y más sabores"},{"id":"p086","n":"Jugos en leche","p":15000,"img":"img/p086.jpg","d":"Mora, mango, maracuyá y más sabores"},{"id":"p087","n":"Limonada natural","p":10000,"img":"img/p087.jpg","d":""},{"id":"p088","n":"Limonada de mango biche","p":15000,"img":"img/p088.jpg","d":""},{"id":"p089","n":"Limonada cerezada","p":15000,"img":"img/p089.jpg","d":""},{"id":"p090","n":"Limonada de coco","p":15000,"img":"img/p090.jpg","d":""}]}];
+var TIPS = [0, 1000, 2000, 5000];
+var qty = {}, tip = 0, filter = "";
+var fmt = function (n) { return "$" + n.toLocaleString("es-CO"); };
+var byId = {};
+MENU.forEach(function (c) { c.items.forEach(function (i) { byId[i.id] = i; }); });
+var norm = function (s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
+
+var where = document.getElementById("where");
+["Para llevar", "Domicilio"].concat(Array.from({ length: 10 }, function (_, k) { return "Mesa " + (k + 1); })).forEach(function (t) {
+  var o = document.createElement("option"); o.value = t; o.textContent = t; where.appendChild(o);
+});
+
+var tabs = document.getElementById("tabs"), menuEl = document.getElementById("menu");
+MENU.forEach(function (c, idx) {
+  var b = document.createElement("button");
+  b.type = "button"; b.textContent = c.cat; b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+  b.onclick = function () { var s = document.getElementById("sec-" + idx); if (!s.hidden) s.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  tabs.appendChild(b);
+  var s = document.createElement("section");
+  s.className = "cat"; s.id = "sec-" + idx;
+  s.innerHTML = "<h2>" + c.cat + "</h2><p class='note'>" + c.note + "</p><div class='list'>" + c.items.map(function (i) {
+    return '<article class="item" data-id="' + i.id + '"><img src="' + i.img + '" alt="' + i.n + '" width="92" height="92" loading="lazy">' +
+      '<div><h3>' + i.n + '</h3>' + (i.d ? '<p>' + i.d + '</p>' : '') + '<span class="price">' + fmt(i.p) + '</span></div>' +
+      '<div class="qty" data-id="' + i.id + '"></div></article>';
+  }).join("") + "</div>";
+  menuEl.appendChild(s);
+});
+
+function applyFilter() {
+  var q = norm(filter.trim()), shown = 0;
+  MENU.forEach(function (c, idx) {
+    var sec = document.getElementById("sec-" + idx), any = 0;
+    sec.querySelectorAll(".item").forEach(function (el) {
+      var i = byId[el.dataset.id], ok = !q || norm(i.n + " " + (i.d || "") + " " + c.cat).indexOf(q) > -1;
+      el.hidden = !ok; if (ok) any++;
+    });
+    sec.hidden = !any; shown += any;
+  });
+  document.getElementById("none").hidden = shown > 0;
+}
+document.getElementById("q").oninput = function () { filter = this.value; applyFilter(); };
+
+function drawQty() {
+  document.querySelectorAll(".qty").forEach(function (el) {
+    var id = el.dataset.id, q = qty[id] || 0;
+    el.className = "qty" + (q ? " on" : "");
+    el.innerHTML = q === 0
+      ? '<button type="button" class="add" aria-label="Agregar ' + byId[id].n + '">+</button>'
+      : '<button type="button" class="add" data-d="1" aria-label="Agregar uno">+</button><span>' + q + '</span><button type="button" data-d="-1" aria-label="Quitar uno">−</button>';
+    el.querySelectorAll("button").forEach(function (b) {
+      b.onclick = function () { qty[id] = Math.max(0, (qty[id] || 0) + (b.dataset.d === "-1" ? -1 : 1)); render(); };
+    });
+  });
+}
+
+var tipsEl = document.getElementById("tips");
+function drawTips() {
+  tipsEl.innerHTML = "";
+  TIPS.forEach(function (t) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = t === 0 ? "Sin propina" : fmt(t);
+    b.setAttribute("aria-pressed", tip === t ? "true" : "false");
+    b.onclick = function () { tip = t; render(); };
+    tipsEl.appendChild(b);
+  });
+}
+
+function render() {
+  drawQty(); drawTips();
+  var ids = Object.keys(qty).filter(function (k) { return qty[k] > 0; });
+  var sub = 0, count = 0, lines = [];
+  ids.forEach(function (k) { var i = byId[k]; sub += i.p * qty[k]; count += qty[k]; lines.push(qty[k] + " x " + i.n); });
+  document.getElementById("lines").innerHTML = ids.length
+    ? ids.map(function (k) { var i = byId[k]; return "<li><span>" + qty[k] + " × " + i.n + "</span><span class='price' style='margin:0'>" + fmt(i.p * qty[k]) + "</span></li>"; }).join("") + (tip ? "<li><span>Propina</span><span class='price' style='margin:0'>" + fmt(tip) + "</span></li>" : "")
+    : "<li class='empty'>Aún no has agregado nada. Toca + en un plato.</li>";
+  var total = sub + (ids.length ? tip : 0);
+  document.getElementById("total").textContent = fmt(total);
+  document.getElementById("cnt").textContent = count;
+  document.getElementById("bartot").textContent = fmt(total);
+  document.getElementById("bar").classList.toggle("on", count > 0);
+  var wa = document.getElementById("wa");
+  if (ids.length) {
+    var msg = "Hola, quiero hacer un pedido (" + where.value + "):\n" + lines.join("\n") + (tip ? "\nPropina: " + fmt(tip) : "") + "\nTotal: " + fmt(total);
+    wa.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+    wa.setAttribute("aria-disabled", "false");
+  } else { wa.href = "#"; wa.setAttribute("aria-disabled", "true"); }
+}
+where.onchange = render;
+
+document.getElementById("barlink").onclick = function (e) {
+  e.preventDefault();
+  document.getElementById("pedido").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+document.getElementById("copy").onclick = function () {
+  var btn = this, txt = document.getElementById("nequi").textContent.replace(/\s/g, "");
+  var done = function () { btn.textContent = "¡Copiado!"; setTimeout(function () { btn.textContent = "Copiar número"; }, 1800); };
+  function selectNum() { var r = document.createRange(); r.selectNodeContents(document.getElementById("nequi")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  try { navigator.clipboard.writeText(txt).then(done, selectNum); } catch (e) { selectNum(); }
+};
+
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) {
+        var idx = parseInt(e.target.id.replace("sec-", ""), 10);
+        tabs.querySelectorAll("button").forEach(function (b, j) { b.setAttribute("aria-pressed", j === idx ? "true" : "false"); });
+      }
+    });
+  }, { rootMargin: "-25% 0px -65% 0px" });
+  MENU.forEach(function (c, i) { io.observe(document.getElementById("sec-" + i)); });
+}
+// Estado de ejemplo para que la demo se vea completa al abrir
+qty = { p011: 1, p085: 2 };
+tip = 2000;
+render();
+</script>
